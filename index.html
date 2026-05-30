@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Sentinel Pro - Telemetria Industrial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container" id="dashboardContainer">
+        
+        <button id="floatingMenuBtn" class="floating-menu-btn" title="Expandir Menu de Provisionamento">
+            <span>PROVISIONAR SENSOR</span>
+        </button>
+
+        <aside class="sidebar" id="sidebarPanel">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <h2>SENTINEL <span class="accent-text">PRO</span></h2>
+                </div>
+                <button id="toggleSidebar" class="close-menu-btn" title="Ocultar Painel">⌃</button>
+            </div>
+            
+            <div class="form-panel">
+                <div class="panel-tag">SISTEMA MANAGEMENT</div>
+                <form id="sensorForm">
+                    <div class="input-group">
+                        <label for="sensorNome">NOME DO DISPOSITIVO</label>
+                        <input type="text" id="sensorNome" placeholder="Ex: Termopar Forno 01" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sensorTipo">CATEGORIA TÉCNICA</label>
+                        <select id="sensorTipo" required>
+                            <option value="" disabled selected>Selecione a telemetria...</option>
+                            <option value="TEMPERATURA">Temperatura (°C)</option>
+                            <option value="PRESSAO">Pressão (Bar)</option>
+                            <option value="UMIDADE">Umidade (%)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sensorValor">VALOR CORRENTE</label>
+                        <input type="number" id="sensorValor" step="0.1" placeholder="0.0" required>
+                    </div>
+                    
+                    <button type="submit" id="btnInjetar">⚡ INJETAR NA PLANTA</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <h1 class="system-title">TELEMETRIA OPERACIONAL</h1>
+                    <p class="subtitle">MONITORAMENTO CONTÍNUO DE ATIVOS INDUSTRIAIS // COMPLIANCE IA-7</p>
+                </div>
+                <div class="alert-legend">
+                    <span class="badge-danger-pulse"></span> STATUS CRÍTICO
+                </div>
+            </header>
+
+            <section class="limits-info">
+                <div class="info-title">LIMITES DE RISCO DO SISTEMA:</div>
+                <div class="info-grid">
+                    <span>🌡️ TEMP: &gt;50°C</span>
+                    <span>💨 PRESSÃO: &gt;100 Bar</span>
+                    <span>💧 UMIDADE: &lt;30% OU &gt;80%</span>
+                </div>
+            </section>
+
+            <section class="field-devices">
+                <h3 class="section-heading">DISPOSITIVOS EM CAMPO</h3>
+                <div class="cards-grid" id="cardsGrid">
+                    </div>
+            </section>
+
+            <section class="analytics-section">
+                <h3 class="section-heading"> ANÁLISE CONSOLIDADA DAS MÉDIAS</h3>
+                <div class="chart-container">
+                    <canvas id="chartMedias"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
